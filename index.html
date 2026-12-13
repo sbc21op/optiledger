@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OptiLedger — برنامج إدارة محلات النظارات</title>
 <meta name="description" content="كاشير، طلبات وورشة، روشتات وعدسات، مخزون، وتقفيل شيفت في برنامج واحد على ويندوز، شغال من غير إنترنت.">
-<meta name="theme-color" content="#0F766E">
+<meta name="theme-color" content="#0B1220">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://sbc21op.github.io/optiledger/">
 <link rel="icon" href="assets/optiledger-mark.svg" type="image/svg+xml">
@@ -26,256 +26,225 @@
   @font-face{font-family:'Plex Arabic';src:url('assets/fonts/plex-ar-600.woff2') format('woff2');font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
   @font-face{font-family:'Plex Arabic';src:url('assets/fonts/plex-ar-700.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;}
   @font-face{font-family:'Plex Arabic';src:url('assets/fonts/plex-la-400.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF;}
-  @font-face{font-family:'Plex Arabic';src:url('assets/fonts/plex-la-600.woff2') format('woff2');font-weight:600;font-display:swap;unicode-range:U+0000-00FF;}
   @font-face{font-family:'Plex Arabic';src:url('assets/fonts/plex-la-700.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF;}
 
   :root{
-    --ink:#0C1220;
-    --body:#41506A;
-    --muted:#5F6D82;
-    --ground:#F6F7F9;
-    --surface:#FFFFFF;
-    --line:#E3E7EE;
-    --line-strong:#CDD4DF;
-    --accent:#0F766E;
-    --accent-strong:#0B5D57;
-    --accent-soft:#E7F3F1;
-    --radius:14px;
-    --pad:clamp(20px,4vw,40px);
-    --max:1120px;
+    --ink:#0B1220; --body:#3B4657; --muted:#6B7789;
+    --line:#E3E8EF; --line-2:#CFD7E2;
+    --bg:#FFFFFF; --soft:#F5F7FA;
+    --accent:#0F766E; --accent-d:#0B5F59;
     --ease:cubic-bezier(.22,.61,.36,1);
   }
-  *,*::before,*::after{box-sizing:border-box}
+  *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0;background:var(--ground);color:var(--ink);
+  body{margin:0;background:var(--bg);color:var(--ink);
     font-family:'Plex Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
-    font-weight:400;font-size:17px;line-height:1.85;
-    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  }
-  img{max-width:100%;display:block}
+    font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  img,video{display:block;max-width:100%;height:auto}
   a{color:inherit;text-decoration:none}
-  ::selection{background:var(--accent-soft);color:var(--accent-strong)}
+  h1,h2,h3,p,ul,figure{margin:0}
+  ul{padding:0;list-style:none}
+  .wrap{max-width:1140px;margin:0 auto;padding-inline:clamp(20px,5.5vw,40px)}
+  section{padding-block:clamp(64px,11vw,132px)}
+  .eyebrow{display:block;color:var(--accent);font-size:.82rem;font-weight:600;letter-spacing:.14em;margin-bottom:14px}
+  h2{font-size:clamp(1.85rem,6vw,3rem);line-height:1.16;letter-spacing:-.015em;font-weight:700}
+  .sub{margin-top:14px;color:var(--body);font-size:clamp(1rem,2.4vw,1.1rem);max-width:52ch}
 
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-  .rule{height:1px;background:var(--line);border:0;margin:0}
+  /* reveal */
+  .js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
 
-  /* ---------- top bar (sits on the dark hero, not sticky) ---------- */
-  .bar{background:transparent;border-bottom:1px solid rgba(255,255,255,.10)}
-  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:1.0625rem;letter-spacing:-.01em;color:#fff}
-  .brand img{width:30px;height:30px;border-radius:8px}
-  .bar .cta{font-size:.95rem;font-weight:600;color:#CFE9E6;border-bottom:1px solid transparent;transition:border-color .15s var(--ease),color .15s var(--ease)}
-  .bar .cta:hover{color:#fff;border-color:#CFE9E6}
-
-  /* ---------- buttons ---------- */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:52px;padding:0 26px;border-radius:12px;
-    font-size:1.0625rem;font-weight:600;border:1px solid transparent;cursor:pointer;
-    transition:transform .12s var(--ease),background-color .15s var(--ease),border-color .15s var(--ease),box-shadow .15s var(--ease)}
-  .btn svg{width:19px;height:19px;flex:none}
-  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 1px 2px rgba(15,118,110,.25)}
-  .btn-primary:hover{background:var(--accent-strong)}
-  .btn-primary:active{transform:translateY(1px)}
-  .btn-quiet{background:transparent;color:var(--ink);border-color:var(--line-strong)}
-  .hero .btn-quiet{color:#fff;border-color:rgba(255,255,255,.30)}
-  .hero .btn-quiet:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.55)}
-  .btn-quiet:hover{background:#fff;border-color:var(--muted)}
-  .btn-quiet:active{transform:translateY(1px)}
-  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  /* ---------- top bar ---------- */
+  .top{position:absolute;inset-inline:0;top:0;z-index:5;color:#fff}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding-block:clamp(18px,3vw,26px)}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:1.02rem;letter-spacing:.01em}
+  .brand img{width:26px;height:26px;border-radius:8px}
+  .top a.talk{font-size:.95rem;color:rgba(255,255,255,.86);border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:2px}
+  .top a.talk:hover{color:#fff;border-color:#fff}
 
   /* ---------- hero ---------- */
-  .hero{background:var(--ink);color:#fff;padding:0 0 clamp(24px,2.6vw,36px);overflow:hidden}
-  .hero-grid{display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,48px);align-items:center;padding-top:clamp(28px,4.6vw,56px)}
-  .hero h1{margin:0;font-size:clamp(2.15rem,4.6vw,3.55rem);line-height:1.24;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
-  .hero p.lead{margin:18px 0 0;font-size:clamp(1.05rem,1.55vw,1.2rem);color:#B9C6D8;max-width:34ch;line-height:1.8}
-  .hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-  .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:32px;padding:0;list-style:none;color:#93A3B8;font-size:.95rem}
-  .facts li{display:flex;align-items:center;gap:8px}
-  .facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:#2DD4BF;flex:none}
-  .shot{margin:0;border-radius:var(--radius);overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.10);
-    box-shadow:0 40px 80px -30px rgba(0,0,0,.75),0 8px 24px -8px rgba(0,0,0,.5)}
-  .shot img{width:100%;height:auto}
+  .hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;
+    padding-top:clamp(104px,20vw,168px);padding-bottom:0}
+  .hero::after{content:"";position:absolute;inset-inline:-10%;top:-140px;height:520px;pointer-events:none;
+    background:radial-gradient(60% 60% at 70% 30%,rgba(15,118,110,.34),transparent 70%)}
+  .hero .wrap{position:relative;z-index:1}
+  .hero h1{font-size:clamp(2.55rem,9.6vw,5.4rem);line-height:1.06;letter-spacing:-.025em;font-weight:700;max-width:16ch}
+  .hero .lead{margin-top:clamp(18px,3vw,26px);color:rgba(255,255,255,.74);font-size:clamp(1rem,2.6vw,1.16rem);
+    line-height:1.8;max-width:44ch}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(26px,4vw,36px)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 26px;
+    border-radius:999px;font-size:1rem;font-weight:600;border:1px solid transparent;
+    transition:background-color .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease)}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-d)}
+  .btn-ghost{color:#fff;border-color:rgba(255,255,255,.26)}
+  .btn-ghost:hover{border-color:rgba(255,255,255,.6)}
+  .btn svg{width:20px;height:20px;flex:none}
+  .facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:clamp(24px,4vw,34px);
+    color:rgba(255,255,255,.6);font-size:.92rem}
+  .facts li{display:inline-flex;align-items:center;gap:9px}
+  .facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none}
+  .hero-shot{position:relative;z-index:1;margin-top:clamp(34px,6vw,58px);margin-inline:clamp(20px,5.5vw,40px)}
+  .hero-shot .wrap{padding:0}
+  .hero-shot img{width:100%;border-radius:16px 16px 0 0;
+    box-shadow:0 -2px 0 rgba(255,255,255,.06) inset,0 30px 80px -30px rgba(0,0,0,.85)}
 
-  /* ---------- generic section ---------- */
-  section{padding:clamp(56px,8vw,104px) 0}
-  #what{padding-top:clamp(40px,5.2vw,72px)}
-  /* the plans end on a footnote, not a block, so the faq opens closer to it */
-  #plans{padding-bottom:clamp(36px,4vw,56px)}
-  #faq{padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(56px,6.5vw,88px)}
-  h2{margin:0;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.4;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
-  .sub{margin:12px 0 0;color:var(--body);max-width:56ch}
-
-  /* ---------- capabilities ---------- */
-  .caps{display:grid;grid-template-columns:1fr;gap:0;margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}
-  .cap{padding:clamp(26px,3.4vw,34px) 0;border-bottom:1px solid var(--line)}
-  .cap h3{margin:0 0 6px;font-size:1.0625rem;font-weight:700}
-  .cap p{margin:0;color:var(--body);font-size:.98rem;line-height:1.8;max-width:64ch}
+  /* ---------- what ---------- */
+  .caps{display:grid;gap:0;margin-top:clamp(36px,6vw,64px);border-top:1px solid var(--line)}
+  .cap{padding-block:clamp(30px,4.5vw,40px);border-bottom:1px solid var(--line)}
+  .cap h3{font-size:clamp(1.2rem,3.4vw,1.5rem);font-weight:700;line-height:1.3}
+  .cap p{margin-top:10px;color:var(--body);max-width:46ch}
 
   /* ---------- screens ---------- */
-  .screen-block{margin-top:clamp(40px,6vw,72px)}
-  .screen-block:first-of-type{margin-top:clamp(28px,4vw,44px)}
-  .screen-block h3{margin:0 0 16px;font-size:1.25rem;font-weight:700}
-  .screen-block .shot{box-shadow:0 22px 50px -22px rgba(12,18,32,.3),0 2px 6px rgba(12,18,32,.06)}
-  .screen-block .shot video{display:block;width:100%;height:auto}
-  .shot-cap{margin:12px 0 0;color:var(--muted);font-size:.92rem}
-  .screen-video .shot{position:relative}
+  #screens{background:var(--soft)}
+  .shots{display:grid;gap:clamp(44px,7vw,84px);margin-top:clamp(36px,6vw,64px)}
+  .shot{position:relative;margin:0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line-2);
+    box-shadow:0 26px 60px -34px rgba(11,18,32,.45)}
+  .shot video{display:block;width:100%;height:auto}
+  .shot figcaption{margin-top:14px;color:var(--muted);font-size:.92rem}
+  .shot-wrap h3{font-size:clamp(1.1rem,3vw,1.32rem);font-weight:700;margin-bottom:14px}
   .play-cue{display:none}
 
-  /* ---------- packages ---------- */
-  .plans{display:grid;grid-template-columns:1fr;gap:20px;margin-top:clamp(28px,4vw,44px)}
-  .plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;
-    transition:transform .18s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease)}
-  .plan:hover{transform:translateY(-2px);box-shadow:0 16px 34px -20px rgba(12,18,32,.26);border-color:var(--line-strong)}
-  .plan .name{font-size:1.0625rem;font-weight:600;color:var(--body)}
-  .plan .price{margin:8px 0 0;font-size:2.15rem;font-weight:700;letter-spacing:-.02em;line-height:1.2}
-  .plan .price span{font-size:1rem;font-weight:600;color:var(--muted);margin-inline-start:6px}
-  .plan .for{margin:6px 0 0;color:var(--muted);font-size:.95rem}
-  .plan ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:13px;font-size:.96rem;color:var(--body)}
-  .plan li{display:flex;gap:9px;align-items:flex-start;line-height:1.7}
-  .plan li svg{width:17px;height:17px;flex:none;margin-top:7px;color:var(--accent)}
-  .plan .foot{margin-top:auto;padding-top:26px}
-  .plan .btn{margin-top:0;width:100%}
-    .plan-featured{border-color:var(--accent);box-shadow:0 1px 0 var(--accent) inset}
-  .plan-featured .name{color:var(--accent-strong)}
-  .plans-note{margin-top:22px;color:var(--muted);font-size:.92rem;line-height:1.9}
-
-  /* ---------- steps ---------- */
-  .steps{display:grid;grid-template-columns:1fr;gap:0;margin-top:clamp(28px,4vw,44px);counter-reset:step;border-top:1px solid var(--line)}
-  .step{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
-  .step .n{width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent-strong);
-    display:grid;place-items:center;font-size:.9rem;font-weight:700;margin-top:2px}
-  .step h3{margin:0;font-size:1.0625rem;font-weight:700}
-  .step p{margin:4px 0 0;color:var(--body);font-size:.98rem}
+  /* ---------- plans ---------- */
+  .plans{display:grid;gap:18px;margin-top:clamp(36px,6vw,60px)}
+  .plan{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(26px,4vw,38px);
+    display:flex;flex-direction:column}
+  .plan .name{font-size:1rem;font-weight:600;color:var(--muted)}
+  .plan .price{margin-top:6px;font-size:clamp(2.4rem,8vw,3.3rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+  .plan .price span{font-size:1rem;font-weight:600;color:var(--muted);margin-inline-start:8px}
+  .plan .for{margin-top:8px;color:var(--body);font-size:.98rem}
+  .plan ul{margin-top:clamp(22px,3.5vw,30px);display:grid;gap:14px;font-size:1rem;color:var(--body)}
+  .plan li{display:flex;gap:10px;align-items:flex-start;line-height:1.65}
+  .plan li svg{width:18px;height:18px;flex:none;margin-top:6px;color:var(--accent)}
+  .plan .foot{margin-top:auto;padding-top:clamp(26px,4vw,34px)}
+  .plan .btn{width:100%}
+  .plan-on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .plan-on .name{color:var(--accent)}
+  .note{margin-top:22px;color:var(--muted);font-size:.92rem;line-height:1.9;max-width:62ch}
 
   /* ---------- faq ---------- */
-  .faq{display:grid;grid-template-columns:1fr;gap:0;margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}
-  .faq-item{padding:clamp(26px,3.2vw,32px) 0;border-bottom:1px solid var(--line)}
-  .faq-item h3{margin:0 0 6px;font-size:1.0625rem;font-weight:700}
-  .faq-item p{margin:0;color:var(--body);font-size:.98rem;line-height:1.8}
+  .faq{margin-top:clamp(36px,6vw,60px);border-top:1px solid var(--line)}
+  .faq-item{padding-block:clamp(24px,3.6vw,32px);border-bottom:1px solid var(--line)}
+  .faq-item h3{font-size:clamp(1.06rem,3vw,1.18rem);font-weight:700;line-height:1.5}
+  .faq-item p{margin-top:8px;color:var(--body);max-width:58ch}
 
-  .trust{margin-top:clamp(36px,5vw,56px);padding:22px 24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);color:var(--body);font-size:.98rem;line-height:1.85}
+  /* ---------- how ---------- */
+  #how{background:var(--soft)}
+  .steps{display:grid;gap:0;margin-top:clamp(36px,6vw,60px);border-top:1px solid var(--line-2)}
+  .step{padding-block:clamp(26px,4vw,34px);border-bottom:1px solid var(--line-2);display:grid;
+    grid-template-columns:auto 1fr;gap:18px;align-items:start}
+  .step .n{font-size:clamp(1.5rem,5vw,2rem);font-weight:700;color:var(--accent);line-height:1.1;letter-spacing:-.02em}
+  .step h3{font-size:clamp(1.1rem,3vw,1.3rem);font-weight:700}
+  .step p{margin-top:6px;color:var(--body);max-width:44ch}
+  .trust{margin-top:clamp(34px,5vw,52px);padding:22px 24px;background:#fff;border:1px solid var(--line);
+    border-radius:16px;color:var(--body);font-size:.98rem;line-height:1.85}
   .trust strong{color:var(--ink)}
 
   /* ---------- footer ---------- */
-  footer{padding:clamp(40px,6vw,64px) 0 calc(clamp(32px,5vw,48px) + 68px);border-top:1px solid var(--line);background:#fff}
-  .foot-grid{display:grid;gap:24px;align-items:start}
-  .foot-brand{display:flex;align-items:center;gap:10px;font-weight:700}
-  .foot-brand img{width:26px;height:26px;border-radius:7px}
-  .foot small{display:block;color:var(--muted);font-size:.88rem;margin-top:8px;line-height:1.8}
-  .foot-links{display:flex;flex-wrap:wrap;gap:18px;font-size:.95rem;color:var(--body)}
-  .foot-links a{border-bottom:1px solid var(--line-strong);padding-bottom:1px;transition:border-color .15s var(--ease),color .15s var(--ease)}
-  .foot-links a:hover{color:var(--accent);border-color:var(--accent)}
+  footer{background:var(--ink);color:rgba(255,255,255,.72);padding-block:clamp(48px,7vw,72px) clamp(64px,9vw,88px)}
+  .foot-grid{display:grid;gap:26px;align-items:start}
+  .foot-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:1.05rem}
+  .foot-brand img{width:28px;height:28px;border-radius:8px}
+  .foot small{display:block;margin-top:10px;font-size:.9rem;line-height:1.85;color:rgba(255,255,255,.55)}
+  .foot-links{display:flex;flex-wrap:wrap;gap:20px;font-size:.95rem}
+  .foot-links a{border-bottom:1px solid rgba(255,255,255,.24);padding-bottom:1px}
+  .foot-links a:hover{color:#fff;border-color:#fff}
 
-  /* ---------- floating WhatsApp button ---------- */
+  /* ---------- floating WhatsApp ---------- */
   .wa-fab{position:fixed;inset-inline-end:clamp(16px,2.5vw,24px);bottom:clamp(16px,2.5vw,24px);z-index:40;
-    display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 20px 0 18px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 20px 0 18px;border-radius:999px;
     background:var(--accent);color:#fff;font-size:1rem;font-weight:600;
-    box-shadow:0 14px 30px -12px rgba(15,118,110,.6),0 2px 6px rgba(12,18,32,.2);
-    transition:transform .15s var(--ease),background-color .15s var(--ease),box-shadow .15s var(--ease)}
-  .wa-fab:hover{background:var(--accent-strong);transform:translateY(-2px);box-shadow:0 18px 34px -12px rgba(15,118,110,.65),0 2px 6px rgba(12,18,32,.2)}
-  .wa-fab:active{transform:translateY(0)}
-  .wa-fab:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    box-shadow:0 16px 34px -14px rgba(15,118,110,.7),0 2px 6px rgba(11,18,32,.2);
+    transition:transform .18s var(--ease),background-color .18s var(--ease)}
+  .wa-fab:hover{background:var(--accent-d);transform:translateY(-1px)}
   .wa-fab svg{width:22px;height:22px;flex:none}
-
-  /* ---------- motion: one authored entrance, then hover only ---------- */
-  [data-enter]{opacity:0;transform:translateY(10px);animation:enter .7s var(--ease) forwards}
-  [data-enter="2"]{animation-delay:.08s}
-  [data-enter="3"]{animation-delay:.16s}
-  @keyframes enter{to{opacity:1;transform:none}}
-
-  @media (prefers-reduced-motion: reduce){
-    [data-enter]{opacity:1;transform:none;animation:none}
-    *{transition:none !important}
-  }
 
   /* ---------- breakpoints ---------- */
   @media (min-width:760px){
-    .caps{grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,64px)}
-    .caps .cap:nth-child(3):last-child{grid-column:1/-1}
-    .faq{grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,64px)}
-    .plans{grid-template-columns:1fr 1fr}
+    .caps{grid-template-columns:repeat(3,1fr);column-gap:clamp(30px,4.5vw,56px)}
+    .cap{padding-block:clamp(34px,4vw,44px)}
+    .plans{grid-template-columns:1fr 1fr;gap:22px}
+    .steps{grid-template-columns:repeat(3,1fr);column-gap:clamp(24px,3vw,40px);border-top:0}
+    .step{border-bottom:0;border-top:1px solid var(--line-2);padding-top:24px;grid-template-columns:1fr;gap:10px}
     .foot-grid{grid-template-columns:1fr auto}
+    .hero-shot{margin-inline:clamp(20px,5.5vw,40px)}
   }
   @media (min-width:1024px){
-    .hero-grid{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(32px,4vw,56px);padding-top:clamp(24px,3vw,40px);padding-bottom:clamp(8px,1.4vw,16px)}
-        .hero p.lead{max-width:32ch}
-    .steps{grid-template-columns:repeat(3,1fr);column-gap:clamp(24px,3vw,40px);border-top:0}
-    .step{border-bottom:0;border-top:1px solid var(--line);padding-top:22px;grid-template-columns:1fr;gap:12px}
-    .screen-block{margin-top:clamp(56px,7vw,96px)}
-    .caps{grid-template-columns:repeat(3,1fr)}
-    .caps .cap:nth-child(3):last-child{grid-column:auto}
+    .hero{padding-top:clamp(150px,14vw,190px)}
+    .hero-shot{margin-top:clamp(48px,5vw,68px)}
+    .hero-shot img{border-radius:18px 18px 0 0}
+    .hero h1{max-width:18ch}
   }
   @media (max-width:759px){
-    body{font-size:16px}
-    .wa-fab{width:56px;height:56px;padding:0;justify-content:center;border-radius:50%}
-    .wa-fab .wa-fab-label{display:none}
+    .wa-fab{width:56px;height:56px;padding:0;justify-content:center}
+    .wa-fab span{display:none}
     .wa-fab svg{width:26px;height:26px}
     .btn{width:100%}
-    .hero .actions{flex-direction:column}
-    .shot{border-radius:12px}
+    .actions{flex-direction:column}
     .play-cue{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
-      text-decoration:none;color:#fff;background:linear-gradient(180deg,rgba(12,18,32,.06),rgba(12,18,32,.46))}
-    .play-cue svg{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.95);color:#0b2b26;
+      text-decoration:none;color:#fff;background:linear-gradient(180deg,rgba(11,18,32,.05),rgba(11,18,32,.5))}
+    .play-cue svg{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--accent-d);
       box-shadow:0 10px 24px -8px rgba(0,0,0,.5);padding:16px}
-    .play-cue span{font-size:.9rem;font-weight:600;background:rgba(12,18,32,.6);padding:7px 14px;border-radius:999px}
+    .play-cue span{font-size:.9rem;font-weight:600;background:rgba(11,18,32,.62);padding:7px 14px;border-radius:999px}
     .play-cue.hide{display:none}
+    .shot-wrap{position:relative}
+    .hero-shot{margin-inline:0}
+    .hero-shot img{border-radius:14px 14px 0 0}
   }
 </style>
 </head>
 <body>
+<script>document.documentElement.className+=' js';</script>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/optiledger-mark.svg" alt="">OptiLedger</a>
+    <a class="talk" href="https://wa.me/201069877856?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%B5%D9%81%D8%AD%D8%A9+OptiLedger+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC+%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA.">كلمنا على واتساب</a>
+  </div>
+</header>
 
 <main id="top">
-
-  <div class="hero">
-<div class="bar">
-  <div class="wrap">
-    <a class="brand" href="#top">
-      <img src="assets/optiledger-mark.svg" alt="">
-      <span>OptiLedger</span>
-    </a>
-    <a class="cta" href="https://wa.me/201069877856?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%B5%D9%81%D8%AD%D8%A9+OptiLedger+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC+%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA.">كلّمنا على واتساب</a>
-  </div>
-</div>
-
+  <section class="hero">
     <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <h1 data-enter>كل شغل المحل في برنامج واحد</h1>
-          <p class="lead" data-enter="2">كاشير، طلبات وورشة، روشتات وعدسات، مخزون، وتقفيل شيفت. على ويندوز، وشغّال من غير إنترنت.</p>
-          <div class="actions" data-enter="3">
-            <a class="btn btn-primary" href="https://wa.me/201069877856?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%B5%D9%81%D8%AD%D8%A9+OptiLedger+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC+%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA.">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.19-.31a8.18 8.18 0 0 1-1.26-4.39c0-4.54 3.7-8.23 8.24-8.23a8.2 8.2 0 0 1 8.22 8.24c0 4.54-3.69 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
-              اطلبه على واتساب
-            </a>
-            <a class="btn btn-quiet" href="#screens">شوف الشاشات</a>
-          </div>
-          <ul class="facts" data-enter="3">
-            <li>ويندوز 10 و 11</li>
-            <li>شغّال أوفلاين</li>
-            <li>ترخيص دائم</li>
-          </ul>
-        </div>
-        <figure class="shot" data-enter="2">
-          <img src="assets/screens/cashier.png" width="1366" height="820" alt="شاشة الكاشير في OptiLedger">
-        </figure>
+      <h1>كل شغل المحل<br>في برنامج واحد</h1>
+      <p class="lead">كاشير، طلبات وورشة، روشتات وعدسات، مخزون، وتقفيل شيفت. على ويندوز، وشغّال من غير إنترنت.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://wa.me/201069877856?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%B5%D9%81%D8%AD%D8%A9+OptiLedger+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC+%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA.">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.19-.31a8.18 8.18 0 0 1-1.26-4.39c0-4.54 3.7-8.23 8.24-8.23a8.2 8.2 0 0 1 8.22 8.24c0 4.54-3.69 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
+          اطلبه على واتساب
+        </a>
+        <a class="btn btn-ghost" href="#screens">شوف الشاشات</a>
       </div>
+      <ul class="facts">
+        <li>ويندوز 10 و 11</li>
+        <li>شغّال أوفلاين</li>
+        <li>ترخيص دائم</li>
+      </ul>
     </div>
-  </div>
+
+    <figure class="hero-shot">
+      <img src="assets/screens/cashier.webp" width="1366" height="820" alt="شاشة الكاشير في OptiLedger">
+    </figure>
+  </section>
 
   <section id="what">
     <div class="wrap">
-      <h2>اللي بتعمله في يومك</h2>
-      <p class="sub">مش خصايص على الورق. دي الحاجات اللي بتتكرر كل يوم في المحل.</p>
+      <span class="eyebrow rv">اليوم</span>
+      <h2 class="rv">اللي بتعمله في يومك</h2>
+      <p class="sub rv">مش خصايص على الورق. دي الحاجات اللي بتتكرر كل يوم في المحل.</p>
+
       <div class="caps">
-        <div class="cap">
+        <div class="cap rv">
           <h3>بيع سريع بالباركود</h3>
           <p>اختار الإطار والعدسة، امسح الباركود، اطبع الفاتورة. خصم أو تقسيط أو دفع جزئي، كله في نفس الشاشة.</p>
         </div>
-        <div class="cap">
+        <div class="cap rv">
           <h3>روشتة وعدسات</h3>
           <p>SPH و CYL و AXIS لكل عين، وتاريخ الروشتة، ومقارنتها بالروشتة اللي قبلها عشان تعرف النظر اتغير ولا لأ.</p>
         </div>
-        <div class="cap">
+        <div class="cap rv">
           <h3>الورشة والطلبات</h3>
           <p>ورقة ورشة من غير أسعار تبعتها للعامل، ومتابعة الطلب من الاستلام للتسليم، وتنبيه العميل على واتساب لما يبقى جاهز.</p>
         </div>
@@ -285,47 +254,51 @@
 
   <section id="screens">
     <div class="wrap">
-      <h2>شوف البرنامج نفسه</h2>
-      <p class="sub">دي شاشات حقيقية من البرنامج، مش رسومات.</p>
+      <span class="eyebrow rv">الشاشات</span>
+      <h2 class="rv">شوف البرنامج نفسه</h2>
+      <p class="sub rv">دي شاشات حقيقية من البرنامج، مش رسومات.</p>
 
-      <div class="screen-block screen-video">
-        <h3>بيع كامل في الكاشير</h3>
-        <figure class="shot">
-          <video src="assets/screens/cashier-demo.mp4" poster="assets/screens/cashier-demo-poster.jpg"
-                 width="1366" height="820" autoplay muted loop playsinline preload="metadata"
-                 aria-label="تسجيل شاشة لعملية بيع كاملة: بيانات العميل، مسح الباركود، إضافة العدسة، التحصيل، ثم الفاتورة"></video>
-          <a class="play-cue" href="assets/screens/cashier-demo.mp4" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-            <span>شغّل الفيديو</span>
-          </a>
-        </figure>
-        <p class="shot-cap">٢٠ ثانية: من مسح الباركود لحد الفاتورة.</p>
-      </div>
+      <div class="shots">
+        <div class="shot-wrap rv">
+          <h3>بيع كامل في الكاشير</h3>
+          <figure class="shot">
+            <video src="assets/screens/cashier-demo.mp4" poster="assets/screens/cashier-demo-poster.jpg"
+                   width="1366" height="820" autoplay muted loop playsinline preload="metadata"
+                   aria-label="تسجيل شاشة لعملية بيع كاملة: بيانات العميل، مسح الباركود، إضافة العدسة، التحصيل، ثم الفاتورة"></video>
+            <a class="play-cue" href="assets/screens/cashier-demo.mp4" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+              <span>شغّل الفيديو</span>
+            </a>
+          </figure>
+          <figcaption>٢٠ ثانية: من مسح الباركود لحد الفاتورة.</figcaption>
+        </div>
 
-      <div class="screen-block">
-        <h3>الكاشير</h3>
-        <figure class="shot"><img src="assets/screens/cashier.png" width="1366" height="820" alt="شاشة الكاشير" loading="lazy"></figure>
-      </div>
+        <div class="shot-wrap rv">
+          <h3>الكاشير</h3>
+          <figure class="shot"><img src="assets/screens/cashier.webp" width="1366" height="820" alt="شاشة الكاشير" loading="lazy"></figure>
+        </div>
 
-      <div class="screen-block">
-        <h3>الطلبات والورشة</h3>
-        <figure class="shot"><img src="assets/screens/orders.png" width="1366" height="820" alt="شاشة الطلبات والورشة" loading="lazy"></figure>
-      </div>
+        <div class="shot-wrap rv">
+          <h3>الطلبات والورشة</h3>
+          <figure class="shot"><img src="assets/screens/orders.webp" width="1366" height="820" alt="شاشة الطلبات والورشة" loading="lazy"></figure>
+        </div>
 
-      <div class="screen-block">
-        <h3>التقارير</h3>
-        <figure class="shot"><img src="assets/screens/analytics.png" width="1366" height="820" alt="شاشة التقارير" loading="lazy"></figure>
+        <div class="shot-wrap rv">
+          <h3>التقارير</h3>
+          <figure class="shot"><img src="assets/screens/analytics.webp" width="1366" height="820" alt="شاشة التقارير" loading="lazy"></figure>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="plans">
     <div class="wrap">
-      <h2>الباقات</h2>
-      <p class="sub">باقتين، تختار واحدة وخلاص. مفيش اشتراك شهري ومفيش تجديد إجباري.</p>
+      <span class="eyebrow rv">الباقات</span>
+      <h2 class="rv">باقتين، تختار واحدة وخلاص</h2>
+      <p class="sub rv">مفيش اشتراك شهري ومفيش تجديد إجباري.</p>
 
       <div class="plans">
-        <article class="plan">
+        <article class="plan rv">
           <div class="name">البيسك</div>
           <p class="price">1,750 <span>ج.م</span></p>
           <p class="for">لمحل عايز يبدأ بجهاز واحد</p>
@@ -335,12 +308,10 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>الإطارات والعدسات الجاهزة</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>تقارير المبيعات</li>
           </ul>
-          <div class="foot">
-            <a class="btn btn-quiet" href="https://wa.me/201069877856?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A8%D8%A7%D9%82%D8%A9+%D8%A7%D9%84%D8%A8%D9%8A%D8%B3%D9%83+%D9%85%D9%86+OptiLedger.">اطلب البيسك</a>
-          </div>
+          <div class="foot"><a class="btn btn-ghost" href="https://wa.me/201069877856?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A8%D8%A7%D9%82%D8%A9+%D8%A7%D9%84%D8%A8%D9%8A%D8%B3%D9%83+%D9%85%D9%86+OptiLedger." style="color:var(--ink);border-color:var(--line-2)">اطلب البيسك</a></div>
         </article>
 
-        <article class="plan plan-featured">
+        <article class="plan plan-on rv">
           <div class="name">الكاملة</div>
           <p class="price">3,750 <span>ج.م</span></p>
           <p class="for">لمحل شغّال وعايز كل حاجة</p>
@@ -350,34 +321,34 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>التحصيل والتقسيط</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>استيراد عملاءك وأرصدتهم القديمة</li>
           </ul>
-          <div class="foot">
-            <a class="btn btn-primary" href="https://wa.me/201069877856?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9+%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9+%D9%85%D9%86+OptiLedger.">اطلب الكاملة</a>
-          </div>
+          <div class="foot"><a class="btn btn-primary" href="https://wa.me/201069877856?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9+%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9+%D9%85%D9%86+OptiLedger.">اطلب الكاملة</a></div>
         </article>
       </div>
 
-      <p class="plans-note">ترخيص استخدام دائم، والتحديثات المجانية ٣ شهور من تاريخ الشراء. التفعيل بكود على جهازك، والبرنامج بيفضل شغّال بعد كده من غير إنترنت.</p>
+      <p class="note">ترخيص استخدام دائم، والتحديثات المجانية ٣ شهور من تاريخ الشراء. التفعيل بكود على جهازك، والبرنامج بيفضل شغّال بعد كده من غير إنترنت.</p>
     </div>
   </section>
 
   <section id="faq">
     <div class="wrap">
-      <h2>أسئلة بتتسأل قبل ما تشتري</h2>
-      <p class="sub">اللي بيسأل عنه صاحب المحل قبل ما يحوّل شغل البرنامج.</p>
+      <span class="eyebrow rv">أسئلة</span>
+      <h2 class="rv">أسئلة بتتسأل قبل ما تشتري</h2>
+      <p class="sub rv">اللي بيسأل عنه صاحب المحل قبل ما يحوّل شغل البرنامج.</p>
+
       <div class="faq">
-        <div class="faq-item">
+        <div class="faq-item rv">
           <h3>بيشتغل من غير نت؟</h3>
           <p>أيوه. البرنامج كله على جهازك: تبيع، تطبع، وتقفل الشيفت والنت مش موجود خالص.</p>
         </div>
-        <div class="faq-item">
+        <div class="faq-item rv">
           <h3>أقدر أعمل حساب لكل موظف بصلاحيات مختلفة؟</h3>
           <p>أيوه. كل موظف له حساب، وانت اللي بتحدد يشوف إيه ويعمل إيه، وكل حركة بتتسجل في سجل المراجعة.</p>
         </div>
-        <div class="faq-item">
+        <div class="faq-item rv">
           <h3>الفاتورة بتطلع إزاي؟</h3>
           <p>بتطبعها على الطابعة اللي عندك، أو تصدّرها PDF وتبعتها للعميل.</p>
         </div>
-        <div class="faq-item">
+        <div class="faq-item rv">
           <h3>بيشتغل على أنهي ويندوز؟</h3>
           <p>ويندوز 10 أو 11، نسخة 64-bit.</p>
         </div>
@@ -387,24 +358,26 @@
 
   <section id="how">
     <div class="wrap">
-      <h2>إزاي بتشتغل</h2>
-      <p class="sub">تلات خطوات، من أول رسالة لحد ما البرنامج يشتغل على جهازك.</p>
+      <span class="eyebrow rv">البداية</span>
+      <h2 class="rv">إزاي بتشتغل</h2>
+      <p class="sub rv">تلات خطوات، من أول رسالة لحد ما البرنامج يشتغل على جهازك.</p>
+
       <div class="steps">
-        <div class="step">
+        <div class="step rv">
           <div class="n">1</div>
           <div>
             <h3>تبعتلي كود الجهاز</h3>
             <p>تنصّب البرنامج، وشاشة التفعيل بتطلعلك كود الجهاز، تبعتهولي على واتساب.</p>
           </div>
         </div>
-        <div class="step">
+        <div class="step rv">
           <div class="n">2</div>
           <div>
             <h3>أبعتلك مفتاح التفعيل</h3>
             <p>مفتاح مخصوص لجهازك، بيتلزق مرة واحدة.</p>
           </div>
         </div>
-        <div class="step">
+        <div class="step rv">
           <div class="n">3</div>
           <div>
             <h3>تشتغل</h3>
@@ -413,22 +386,18 @@
         </div>
       </div>
 
-      <div class="trust">
+      <div class="trust rv">
         <strong>بيانات المحل بتتحفظ لوحدها كل يوم</strong> في الوقت اللي تحدده، وتلاقيها في قايمة الاسترجاع جوه الإعدادات.
       </div>
     </div>
   </section>
-
 </main>
 
 <footer id="contact">
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <div class="foot-brand">
-          <img src="assets/optiledger-mark.svg" alt="">
-          <span>OptiLedger</span>
-        </div>
+        <div class="foot-brand"><img src="assets/optiledger-mark.svg" alt=""><span>OptiLedger</span></div>
         <small>برنامج إدارة محلات النظارات — كاشير، ورشة، روشتات، مخزون، وتقارير.<br>صُنع في مصر.</small>
       </div>
       <div class="foot-links">
@@ -440,31 +409,33 @@
   </div>
 </footer>
 
-<a class="wa-fab" href="https://wa.me/201069877856?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%B5%D9%81%D8%AD%D8%A9+OptiLedger+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC+%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA." aria-label="كلّمنا على واتساب" title="كلّمنا على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.19-.31a8.18 8.18 0 0 1-1.26-4.39c0-4.54 3.7-8.23 8.24-8.23a8.2 8.2 0 0 1 8.22 8.24c0 4.54-3.69 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg><span class="wa-fab-label">واتساب</span></a>
+<a class="wa-fab" href="https://wa.me/201069877856?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B4%D9%81%D8%AA+%D8%B5%D9%81%D8%AD%D8%A9+OptiLedger+%D9%88%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC+%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA." aria-label="كلمنا على واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.19-.31a8.18 8.18 0 0 1-1.26-4.39c0-4.54 3.7-8.23 8.24-8.23a8.2 8.2 0 0 1 8.22 8.24c0 4.54-3.69 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
+  <span>واتساب</span>
+</a>
 
 <script>
 (function(){
-  var box=document.querySelector('.screen-video'); if(!box) return;
-  var v=box.querySelector('video'), cue=box.querySelector('.play-cue'); if(!v||!cue) return;
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
+  else{
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -12% 0px',threshold:.08});
+    els.forEach(function(e){io.observe(e)});
+  }
+  var box=document.querySelector('.shot-wrap'), v=box&&box.querySelector('video'), cue=box&&box.querySelector('.play-cue');
+  if(!v||!cue) return;
   var mq=window.matchMedia('(max-width:759px)'), used=false;
-  function quiet(){
-    v.autoplay=false; v.loop=false;
-    v.removeAttribute('autoplay'); v.removeAttribute('loop');
-    try{ v.pause(); }catch(e){}
-    v.load();
-  }
-  function auto(){
-    if(used) return;
-    v.muted=true; v.autoplay=true; v.loop=true;
-    v.setAttribute('autoplay',''); v.setAttribute('loop','');
-    var p=v.play(); if(p&&p.catch) p.catch(function(){});
-  }
+  function quiet(){ v.autoplay=false; v.loop=false; v.removeAttribute('autoplay'); v.removeAttribute('loop');
+    try{v.pause();}catch(e){} v.load(); }
+  function auto(){ if(used) return; v.muted=true; v.autoplay=true; v.loop=true;
+    v.setAttribute('autoplay',''); v.setAttribute('loop',''); var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
   function onMq(e){ e.matches ? quiet() : auto(); }
   if(mq.matches) quiet();
   if(mq.addEventListener) mq.addEventListener('change',onMq); else if(mq.addListener) mq.addListener(onMq);
   cue.addEventListener('click',function(ev){
-    ev.preventDefault(); used=true;
-    cue.classList.add('hide'); v.controls=true;
+    ev.preventDefault(); used=true; cue.classList.add('hide'); v.controls=true;
     try{ v.play(); }catch(e){}
     var href=cue.getAttribute('href');
     if(v.webkitEnterFullscreen){ try{ v.webkitEnterFullscreen(); return; }catch(e){} }
