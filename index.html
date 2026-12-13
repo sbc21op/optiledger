@@ -109,7 +109,7 @@
   .caps{display:grid;grid-template-columns:1fr;gap:0;margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}
   .cap{padding:clamp(26px,3.4vw,34px) 0;border-bottom:1px solid var(--line)}
   .cap h3{margin:0 0 6px;font-size:1.0625rem;font-weight:700}
-  .cap p{margin:0;color:var(--body);font-size:.98rem;line-height:1.8}
+  .cap p{margin:0;color:var(--body);font-size:.98rem;line-height:1.8;max-width:64ch}
 
   /* ---------- screens ---------- */
   .screen-block{margin-top:clamp(40px,6vw,72px)}
@@ -191,6 +191,7 @@
   /* ---------- breakpoints ---------- */
   @media (min-width:760px){
     .caps{grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,64px)}
+    .caps .cap:nth-child(3):last-child{grid-column:1/-1}
     .faq{grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,64px)}
     .plans{grid-template-columns:1fr 1fr}
     .foot-grid{grid-template-columns:1fr auto}
