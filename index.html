@@ -116,6 +116,8 @@
   .screen-block:first-of-type{margin-top:clamp(28px,4vw,44px)}
   .screen-block h3{margin:0 0 16px;font-size:1.25rem;font-weight:700}
   .screen-block .shot{box-shadow:0 22px 50px -22px rgba(12,18,32,.3),0 2px 6px rgba(12,18,32,.06)}
+  .screen-block .shot video{display:block;width:100%;height:auto}
+  .shot-cap{margin:12px 0 0;color:var(--muted);font-size:.92rem}
 
   /* ---------- packages ---------- */
   .plans{display:grid;grid-template-columns:1fr;gap:20px;margin-top:clamp(28px,4vw,44px)}
@@ -286,6 +288,16 @@
     <div class="wrap">
       <h2>شوف البرنامج نفسه</h2>
       <p class="sub">دي شاشات حقيقية من البرنامج، مش رسومات.</p>
+
+      <div class="screen-block screen-video">
+        <h3>بيع كامل في الكاشير</h3>
+        <figure class="shot">
+          <video src="assets/screens/cashier-demo.mp4" poster="assets/screens/cashier-demo-poster.jpg"
+                 width="1366" height="820" autoplay muted loop playsinline preload="metadata"
+                 aria-label="تسجيل شاشة لعملية بيع كاملة: بيانات العميل، مسح الباركود، إضافة العدسة، التحصيل، ثم الفاتورة"></video>
+        </figure>
+        <p class="shot-cap">٢٠ ثانية من غير تسريع: من مسح الباركود لحد الفاتورة.</p>
+      </div>
 
       <div class="screen-block">
         <h3>الكاشير</h3>
